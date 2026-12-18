@@ -46,3 +46,19 @@ Verified via `curl` against `http://localhost:8080`:
 - `PATCH /api/profiles/1` preserved unedited fields → `200`
 - Error checks: duplicate email (`409`), unknown owner (`404`), unmatched search (`200 []`), blank name (`400`)
 - Verified records persist across server restarts.
+## Request Checklist
+- [x] `POST /api/profiles` — Create `Clay Studio` (`clay@example.test`, tag `ceramics`) → `201 Created`
+- [x] `GET /api/profiles` — List all profiles → `200 OK`
+- [x] `GET /api/profiles/1` — Retrieve profile by ID → `200 OK`
+- [x] `PUT /api/profiles/1` — Replace full editable state → `200 OK`
+- [x] `PATCH /api/profiles/1` — Partial update preserves unedited fields → `200 OK`
+- [x] `GET /api/profiles/search?tag=CERAMICS` — Case-insensitive tag search → `200 OK`
+- [x] `POST /api/listings` — Create `Glazed tea mug` (`ownerId: 1`, tag `drinkware`) → `201 Created`
+- [x] `GET /api/listings` — List all products → `200 OK`
+- [x] `GET /api/listings/1` — Retrieve product by ID → `200 OK`
+- [x] `PUT /api/listings/1` — Replace full editable state → `200 OK`
+- [x] `PATCH /api/listings/1` — Partial update preserves unedited fields → `200 OK`
+- [x] `GET /api/listings/search?tag=Drinkware` — Case-insensitive tag search → `200 OK`
+- [x] `GET /api/listings/by-owner/1` — List products by owner → `200 OK`
+- [x] Error checks: duplicate email (`409`), unknown owner (`404`), unmatched search (`200 []`), blank name (`400`)
+- [x] Restart persistence verified against `./data/marketplace-db`
